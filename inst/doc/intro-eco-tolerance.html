@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+<meta name="date" content="2026-02-16" />
+
+<title>ecoTolerance: A Comprehensive Tutorial</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">ecoTolerance: A Comprehensive Tutorial</h1>
+<h4 class="author">Diego F. Miranda</h4>
+<address class="author_afil">
+Universidade Federal da
+Bahia<br><a class="author_email" href="mailto:#"><a href="mailto:dfernandes115@gmail.com" class="email">dfernandes115@gmail.com</a></a>
+</address>
+<h4 class="date">2026-02-16</h4>
+
+
+
+<div id="introduction" class="section level1">
+<h1>Introduction</h1>
+<p>The <strong>ecoTolerance</strong> package is designed to calculate
+two key indices for ecological studies involving species
+occurrences:</p>
+<ol style="list-style-type: decimal">
+<li><p><strong>Road Tolerance Index (RTI)</strong></p></li>
+<li><p><strong>Human Footprint Tolerance Index (HFTI)</strong></p></li>
+</ol>
+<p>These indices enable researchers and conservationists to assess how
+tolerant different species are to roads and human footprint,
+respectively. The package is particularly useful in biodiversity and
+conservation biology studies, and is part of an ongoing PhD thesis
+focused on amphibian species in Brazil.</p>
+<blockquote>
+<p><strong>Why use ecoTolerance?</strong></p>
+<ul>
+<li><p>Automates data cleaning (removal of duplicates, filtering of
+spatially nearby points).</p></li>
+<li><p>Integrates spatial data (road networks, human footprint
+rasters).</p></li>
+<li><p>Provides reproducible and consistent calculations of RTI and
+HFTI.</p></li>
+<li><p>Offers built-in functions to produce maps and density plots for
+all species.</p></li>
+<li><p>Supports both internal example data (Brazilian roads + human
+footprint rasters) and external user-supplied layers (shapefiles &amp;
+rasters from any region).</p></li>
+</ul>
+</blockquote>
+</div>
+<div id="features-of-ecotolerance" class="section level1">
+<h1>Features of ecoTolerance</h1>
+<ul>
+<li><p><strong>Data Preprocessing</strong><br />
+The function <code>process_occurrences()</code> converts a data frame of
+raw occurrences (columns: <code>species</code>, <code>longitude</code>,
+<code>latitude</code>) into a <code>sf</code> object, removes exact
+duplicates, and optionally filters out occurrences within a user-defined
+buffer to avoid pseudo-replication in ecological analyses.</p></li>
+<li><p><strong>Road Tolerance Index (RTI)</strong><br />
+The function <code>calculate_RTI()</code> computes RTI for each record
+based on the distance to the nearest road and a reference distance, both
+in km. By default:</p>
+<p><img src="data:image/png;base64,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" /></p>
+<p>The function returns an <code>sf</code> object of occurrences with a
+new colum <code>RTI_value</code> and a data frame of <strong>median RTI
+per species</strong>.</p></li>
+<li><p><strong>Human Footprint Tolerance Index (HFTI)</strong><br />
+The function <code>calculate_HFTI()</code> calculates HFTI based on the
+value of human footprint in a buffer around each point. Bt default, HFTI
+is:</p>
+<p><img src="data:image/png;base64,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" /></p>
+<p>where <strong>Human Footprint Value<sub><em>i</em></sub></strong>is
+the average human footprint raster value within a buffer (e.g. 1km) of
+occurrence i, and <code>divisor</code> (default = 50) normalizes those
+values to 0 - 1. <code>calculate_HFTI()</code> returns an
+<code>sf</code> object of occurrences with a new column
+<code>HFTI_value</code> and an data frame of median <strong>HFTI per
+species</strong>.</p></li>
+<li><p><strong>Single-Function Workflow</strong><br />
+<code>compute_indices()</code> orchestrates all steps in one call:</p>
+<ol style="list-style-type: decimal">
+<li>Cleans occurrences via <code>process_occurrences()</code>.</li>
+<li>Loads roads and human footprint raster (either toy data or full data
+- for Brazil).</li>
+<li>Calculates RTI with <code>calculate_RTI()</code>.</li>
+<li>Calculates HFTI with <code>calculate_HFTI()</code>.</li>
+<li>Merges median RTI and HFTI per species into a single data
+frame.</li>
+</ol>
+<p>It returns a list containing:</p>
+<ul>
+<li><p><code>RTI</code>: data frame of RTI per species.</p></li>
+<li><p><code>HFTI</code>: data frame of HFTI per species.</p></li>
+<li><p><code>indices</code>: combined data frame (<code>species</code> |
+<code>RTI</code> | <code>HFTI</code>)</p></li>
+<li><p><code>processed_data</code>: the final <code>sf</code> with
+columns <code>RTI_value</code> and <code>HFTI_value</code> for each
+occurrence.</p></li>
+</ul></li>
+<li><p><strong>Single-Function Workflow</strong><br />
+The function <code>generate_all_reports()</code> takes the output of
+<code>compute_indices()</code>, a shapefile of the study area, and an
+output directory. It automatically:</p>
+<ol style="list-style-type: decimal">
+<li><p>Creates a file <code>indices_por_especie.csv</code> (with columns
+species, RTI and HFTI).</p></li>
+<li><p>For each unique species in processed_data, generates four PNG
+figures:</p>
+<ul>
+<li><p>Map of RTI (occurrence points colored by
+<code>RTI_value</code>).</p></li>
+<li><p>Map of HFTI (occurrence points colored by
+<code>HFTI_value</code>)</p></li>
+<li><p>Density plot of RTI (with a vertical line at the
+median).</p></li>
+<li><p>Density plot of HFTI (with a vertical line at the
+median).</p></li>
+</ul>
+<p>All files are saved in the user-specified
+<code>out_dir</code>.</p></li>
+</ol></li>
+<li><p><strong>Use Internal or External Spatial Layers</strong><br />
+By default, <code>compute_indices()</code> calls internal helper
+functions <code>load_roads()</code> and
+<code>load_human_footprint()</code> to read example layers (Brazil roads
++ Brazil human footprint ot toy data). You can also supply your own
+shapefiles and rasters by “monkey-patching” those two functions in your
+script, so that no internal code of the package needs to be
+changed.</p></li>
+</ul>
+</div>
+<div id="installation" class="section level1">
+<h1>Installation</h1>
+<p>To install the development version from your local repository, you
+can use:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install</span>(<span class="st">&quot;path/to/ecoTolerance&quot;</span>)</span></code></pre></div>
+<p>Make sure you have the required packages installed (<code>sf</code>,
+<code>raster</code>, <code>dplyr</code>, <code>stats</code>)</p>
+</div>
+<div id="quick-start-example-toy-data" class="section level1">
+<h1>1. Quick Start Example (Toy Data)</h1>
+<p>By default, <strong>ecoTolerance</strong> runs in “Toy Mode”. It uses
+a small, lightweight dataset included in the package.</p>
+<div id="load-the-package-and-data" class="section level3">
+<h3>1.1 Load the package and Data</h3>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">library</span>(ecoTolerance)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co"># Sample occurrence data (in Bahia, where the Toy dataset is located)</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>sample_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>  <span class="at">species   =</span> <span class="fu">c</span>(<span class="st">&quot;SpA&quot;</span>, <span class="st">&quot;SpA&quot;</span>, <span class="st">&quot;SpB&quot;</span>, <span class="st">&quot;SpB&quot;</span>),</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>  <span class="at">longitude =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">38.40</span>, <span class="sc">-</span><span class="fl">38.41</span>, <span class="sc">-</span><span class="fl">38.42</span>, <span class="sc">-</span><span class="fl">38.43</span>), </span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>  <span class="at">latitude  =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">12.60</span>, <span class="sc">-</span><span class="fl">12.61</span>, <span class="sc">-</span><span class="fl">12.62</span>, <span class="sc">-</span><span class="fl">12.63</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="compute-indices-toy-mode" class="section level3">
+<h3>1.2 Compute Indices (Toy Mode)</h3>
+<p>The <code>compute_indices()</code> function uses
+<code>data_type= &quot;toy&quot;</code> by default.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">compute_indices</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="at">data =</span> sample_data,</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  <span class="at">remove_duplicates =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  <span class="at">buffer_km =</span> <span class="dv">1</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  <span class="at">ref_dist =</span> <span class="fl">3.5</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>  <span class="at">divisor =</span> <span class="dv">50</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>  <span class="at">data_type =</span> <span class="st">&quot;toy&quot;</span>  <span class="co"># Default</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a>)</span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co"># Inspect results</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="fu">head</span>(result<span class="sc">$</span>indices)</span></code></pre></div>
+</div>
+<div id="automatic-reports" class="section level3">
+<h3>1.3 Automatic Reports</h3>
+<p>To automatically save maps, plots, and CSVs for every species:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="co"># 1) Shapefile of the study area (Optional, for context in the map)</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co"># For this example, we create a dummy box, but you would load your shapefile.</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>study_area_sf <span class="ot">&lt;-</span> <span class="fu">st_as_sf</span>(</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="dv">1</span>),</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>    <span class="at">geometry =</span> <span class="fu">st_sfc</span>(<span class="fu">st_polygon</span>(<span class="fu">list</span>(<span class="fu">rbind</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">39</span>, <span class="sc">-</span><span class="dv">13</span>), <span class="fu">c</span>(<span class="sc">-</span><span class="dv">38</span>, <span class="sc">-</span><span class="dv">13</span>), <span class="fu">c</span>(<span class="sc">-</span><span class="dv">38</span>, <span class="sc">-</span><span class="dv">12</span>), <span class="fu">c</span>(<span class="sc">-</span><span class="dv">39</span>, <span class="sc">-</span><span class="dv">12</span>), <span class="fu">c</span>(<span class="sc">-</span><span class="dv">39</span>, <span class="sc">-</span><span class="dv">13</span>))))),</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>    <span class="at">crs =</span> <span class="dv">4326</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>)</span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co"># 2) Output directory</span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a>output_dir <span class="ot">&lt;-</span> <span class="fu">tempdir</span>() <span class="co"># Or &quot;C:/MyResults&quot;</span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co"># 3) Generate all maps &amp; plots</span></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="fu">generate_all_reports</span>(</span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a>  <span class="at">result         =</span> result,</span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a>  <span class="at">area_shapefile =</span> study_area_sf, <span class="co"># Can also be a path to a .shp file</span></span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a>  <span class="at">out_dir        =</span> output_dir</span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="using-full-internal-data-brazil" class="section level3">
+<h3>2. Using Full Internal Data (Brazil)</h3>
+<p>To perform a real analysis covering the entire Brazilian territory,
+you simply need to change the <code>data_type</code> argument to
+<code>&quot;full&quot;</code>.</p>
+<p>When you run this for the first time, the package will
+automatically:</p>
+<ol style="list-style-type: decimal">
+<li><p>Download the full Brazilian roads shapefile and Human Footprint
+raster from the Zenodo repository (~60 MB).</p></li>
+<li><p>Save these files in a persistent cache on your computer
+(tools::R_user_dir).</p></li>
+<li><p>Load them for analysis.</p></li>
+</ol>
+<p>Future runs will load directly from the cache, so you only download
+once.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="co"># Real occurrence data anywhere in Brazil</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>real_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>  <span class="at">species   =</span> <span class="fu">c</span>(<span class="st">&quot;Frog X&quot;</span>, <span class="st">&quot;Frog Y&quot;</span>),</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>  <span class="at">longitude =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">45.32</span>, <span class="sc">-</span><span class="fl">40.10</span>),</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>  <span class="at">latitude  =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">15.20</span>, <span class="sc">-</span><span class="fl">18.50</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>)</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co"># Run with full dataset</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co"># Note: The first time you run this, it will take a few minutes to download.</span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a>result_full <span class="ot">&lt;-</span> <span class="fu">compute_indices</span>(</span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a>  <span class="at">data =</span> real_data,</span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a>  <span class="at">data_type =</span> <span class="st">&quot;full&quot;</span>,  <span class="co"># &lt;--- This triggers the download/cache load</span></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a>  <span class="at">ref_dist =</span> <span class="fl">3.5</span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="using-external-shapefiles-rasters" class="section level3">
+<h3>3. Using External Shapefiles &amp; Rasters</h3>
+<p>If your study area is outside Brazil, or you have custom
+high-resolution data, you can supply your own layers using the
+“monkey-patch” approach.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">library</span>(ecoTolerance)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co"># 1) Read your own data</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>occ_data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;path/to/my_occurrences.csv&quot;</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co"># 2) Overwrite load_roads() and load_human_footprint() in your global environment.</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co"># IMPORTANT: They must accept arguments (like &#39;type&#39;), even if you don&#39;t use them.</span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>load_roads <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">type=</span><span class="st">&quot;toy&quot;</span>) {</span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a>  <span class="co"># Argument &#39;type&#39; is ignored here, we just return our custom file</span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a>  roads_sf <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="st">&quot;path/to/my_custom_roads.shp&quot;</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a>  <span class="cf">if</span> (sf<span class="sc">::</span><span class="fu">st_crs</span>(roads_sf)<span class="sc">$</span>epsg <span class="sc">!=</span> <span class="dv">4326</span>) {</span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a>    roads_sf <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_transform</span>(roads_sf, <span class="at">crs =</span> <span class="dv">4326</span>)</span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a>  }</span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a>  <span class="fu">return</span>(roads_sf)</span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a>}</span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a>load_human_footprint <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">type=</span><span class="st">&quot;toy&quot;</span>) {</span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a>  footprint_raster <span class="ot">&lt;-</span> raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">&quot;path/to/my_custom_footprint.tif&quot;</span>)</span>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a>  <span class="fu">return</span>(footprint_raster)</span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a>}</span>
+<span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a></span>
+<span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a><span class="co"># 3) Now call compute_indices()</span></span>
+<span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a><span class="co"># It will use your custom functions instead of the package internals</span></span>
+<span id="cb6-25"><a href="#cb6-25" tabindex="-1"></a>result_custom <span class="ot">&lt;-</span> <span class="fu">compute_indices</span>(</span>
+<span id="cb6-26"><a href="#cb6-26" tabindex="-1"></a>  <span class="at">data =</span> occ_data</span>
+<span id="cb6-27"><a href="#cb6-27" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="manual-workflow" class="section level3">
+<h3>4. Manual Workflow</h3>
+<p>If you prefer to run step-by-step instead of using
+<code>compute_indices()</code>, here is how the package works
+internally.</p>
+<div id="process-occurrences" class="section level4">
+<h4>4.1 Process Occurrences</h4>
+<p>Run <code>process_occurrences()</code> to remove exact duplicates and
+optionally filter out records closer than 1km:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>processed_data <span class="ot">&lt;-</span> <span class="fu">process_occurrences</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>  <span class="at">data            =</span> sample_data,</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>  <span class="at">remove_duplicates =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>  <span class="at">buffer_km       =</span> <span class="dv">1</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>)</span></code></pre></div>
+<ul>
+<li><p><code>remove_duplicates = TRUE</code> removes identical
+coordinates for the same species.</p></li>
+<li><p><code>buffer_km = 1</code> ensures only one record per species
+within a 1 km radius.</p></li>
+</ul>
+<p><code>processed_data</code> is now an <code>sf</code> object in
+EPSG:4326.</p>
+</div>
+<div id="calculating-rti-and-hfti-directly" class="section level4">
+<h4>4.2 Calculating RTI and HFTI Directly</h4>
+<p>If you want to calculate RTI and HFTI in separate steps, you can
+do:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># 1) Load internal example layers (or full)</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>roads <span class="ot">&lt;-</span> <span class="fu">load_roads</span>(<span class="at">type =</span> <span class="st">&quot;toy&quot;</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>footprint <span class="ot">&lt;-</span> <span class="fu">load_human_footprint</span>(<span class="at">type =</span> <span class="st">&quot;toy&quot;</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co"># 2) Calculate RTI</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>rti_result <span class="ot">&lt;-</span> <span class="fu">calculate_RTI</span>(</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>    <span class="at">occurrences =</span> processed_data, </span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a>    <span class="at">roads =</span> roads, </span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a>    <span class="at">ref_dist =</span> <span class="fl">3.5</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a>)</span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co"># 3) Calculate HFTI</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co"># Note: we use rti_result$data because it now contains the RTI values</span></span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a>hfti_result <span class="ot">&lt;-</span> <span class="fu">calculate_HFTI</span>(</span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a>    <span class="at">occurrences =</span> rti_result<span class="sc">$</span>data, </span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a>    <span class="at">footprint =</span> footprint, </span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a>    <span class="at">divisor =</span> <span class="dv">50</span>, </span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a>    <span class="at">buffer_m =</span> <span class="dv">1000</span></span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a>)</span>
+<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a></span>
+<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a><span class="co"># 4) Inspect the outputs</span></span>
+<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a><span class="fu">head</span>(rti_result<span class="sc">$</span>RTI)   <span class="co"># median RTI per species</span></span>
+<span id="cb8-23"><a href="#cb8-23" tabindex="-1"></a><span class="fu">head</span>(hfti_result<span class="sc">$</span>HFTI) <span class="co"># median HFTI per species</span></span></code></pre></div>
+</div>
+<div id="plotting-individual-maps" class="section level4">
+<h4>4.3 Plotting Individual Maps</h4>
+<p>If you want to visualize the computed indices spatially, you can
+do:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="co"># For RTI:</span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="fu">ggplot</span>(hfti_result<span class="sc">$</span>data) <span class="sc">+</span></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">color =</span> RTI_value)) <span class="sc">+</span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>  <span class="fu">scale_color_viridis_c</span>(<span class="at">name =</span> <span class="st">&quot;RTI&quot;</span>) <span class="sc">+</span></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">&quot;Road Tolerance Index (RTI) per Occurrence&quot;</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co"># For HFTI:</span></span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="fu">ggplot</span>(hfti_result<span class="sc">$</span>data) <span class="sc">+</span></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">color =</span> HFTI_value)) <span class="sc">+</span></span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a>  <span class="fu">scale_color_viridis_c</span>(<span class="at">name =</span> <span class="st">&quot;HFTI&quot;</span>) <span class="sc">+</span></span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">&quot;Human Footprint Tolerance Index (HFTI) per Occurrence&quot;</span>)</span></code></pre></div>
+</div>
+</div>
+<div id="advanced-configuration" class="section level2">
+<h2>Advanced Configuration</h2>
+<ul>
+<li><p><strong>Buffer distance</strong> (<code>buffer_km</code>): adjust
+according to how fine_scaled your occurrence data is. A larger buffer
+removes points too close to each other withing that radius.</p></li>
+<li><p><strong>Reference Distance</strong> (<code>ref_dist</code>) for
+<strong>RTI</strong>: choose a value (in km) that makes sense
+biologically. Amphibians might need a larger reference distance
+(e.g. 3.5km) than plants (e.g. 1.5km) for instance.</p></li>
+<li><p><strong>Divisor for HFTI</strong>: set <code>divisor</code> for
+the maximum possible raster value. If your raster ranges 0-100, use
+<code>divisor = 100</code>. The default in the package is 50.</p></li>
+<li><p><strong>CRS Consistency</strong>: <code>calculate_RTI()</code>
+expects both occurrences and roads in EPSG:4326 (latitude/longitude).
+Internally, <code>st_distance()</code> does a geodetic calculation in
+meters. <code>calculate_HFTI()</code> assumes the human footprint raster
+is in a projected CRS (e.g. UTM) or at least geographic CRS in meters.
+If in degrees, the buffer will be interpreted in degrees (not
+recommended). The vignette examples always reproject to 4326 if
+necessary, but ideally your raster should already be in a metric
+projection.</p></li>
+</ul>
+</div>
+</div>
+<div id="conclusion" class="section level1">
+<h1>Conclusion</h1>
+<p>The <strong>ecoTolerance</strong> package streamlines the process of
+computing road and human footprint tolerance indices for ecological and
+conservation studies. By combining robust data processing with
+reproducible spatial calculations, it aids researchers in understanding
+species’ responses to anthropogenic disturbances.</p>
+<blockquote>
+<p><strong>Citation / Reference</strong></p>
+<ul>
+<li><p>Please cite this package or the relevant paper if it is part of
+your paper.</p></li>
+<li><p>For academic citation, you can use:</p></li>
+</ul>
+</blockquote>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">citation</span>(<span class="st">&quot;ecoTolerance&quot;</span>)</span></code></pre></div>
+</div>
+<div id="acknowledgments" class="section level1">
+<h1>Acknowledgments</h1>
+<ul>
+<li><p>We thank all the collaborators and advisors involved in this
+research.</p></li>
+<li><p>This package is part of an ongoing PhD thesis at <em>Programa de
+Pós-Graduação em Ecologia: Teoria, Aplicação e Valores of Universidade
+Federal da Bahia</em>.</p></li>
+</ul>
+</div>
+<div id="references" class="section level1">
+<h1>References</h1>
+<ul>
+<li>MapBiomas. <em>Coleção de Dados do Módulo de Infraestrutura.</em>
+2022.</li>
+<li>Miranda, D. F., Forti, L. R. (in preparation). <em>ecoTolerance: An
+R Package for Assessing Road and Human Footprint Tolerance in Wildlife
+Species</em>.</li>
+<li>Mu, H. et al. <em>A Global Record of Annual Terrestrial Human
+Footprint Dataset From 2000 to 2018.</em> Scientific Data, 9(1),
+176.</li>
+</ul>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
